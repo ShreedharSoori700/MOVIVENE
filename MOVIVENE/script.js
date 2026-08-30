@@ -1,0 +1,2 @@
+function showMovie(name){alert("You selected: "+name+"\n\nMovie details coming soon!");}
+function sendMessage(event){event.preventDefault();document.getElementById("formMessage").textContent="Thank you! Your message has been submitted.";event.target.reset();}

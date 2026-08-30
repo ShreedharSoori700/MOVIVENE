@@ -1,0 +1,26 @@
+name: MOVIVENE CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Check Website Files
+        run: |
+          test -f index.html
+          test -f movies.html
+          test -f popular.html
+          test -f upcoming.html
+          test -f about.html
+          test -f contact.html
+          test -f style.css
+          test -f script.js
+      - name: Build Docker Image
+        run: docker build -t movivene:ci .
